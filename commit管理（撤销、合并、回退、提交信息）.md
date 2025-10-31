@@ -1,4 +1,4 @@
-### 回退
+### 回退提交
 
 1. 版本回退
 
@@ -16,15 +16,52 @@ git reset HEAD
 
 3. 撤销工作区修改
 
+如果工作区的某个文件被改乱了，但还没有提交，可以用git checkout命令找回本次修改之前的文件。
 ```bash
-// 如果工作区的某个文件被改乱了，但还没有提交，可以用git checkout命令找回本次修改之前的文件。
 git checkout --
 ```
 
-### 修改信息
+### 撤销提交
+
+在当前提交后面，新增一次提交，抵消掉上一次提交导致的所有变化。它不会改变过去的历史，所以是首选方式，没有任何丢失代码的风险。
+```bash
+git revert HEAD
+```
+
+git revert 命令只能抵消上一个提交，如果想抵消多个提交，必须在命令行依次指定这些提交。比如，抵消前两个提交，要像下面这样写
+```bash
+git revert [倒数第一个提交] [倒数第二个提交]
+```
+
+git revert命令还有两个参数。
+```bash
+--no-edit：执行时不打开默认编辑器，直接使用 Git 自动生成的提交信息。
+--no-commit：只抵消暂存区和工作区的文件变化，不产生新的提交。
+```
+
+### 修改提交信息
 
 1. 修改commit信息
 
 ```bash
 git commit --amend -m "Fixes bug"
+git commit --amend --author="xx <xx@cc.com>"
+git commit --amend --author="drunk <000000@qq.com>"
 ```
+
+### 撤销当前分支的变化
+
+在当前分支上做了几次提交，突然发现放错了分支，这几个提交本应该放到另一个分支。
+
+```bash
+# 新建一个 feature 分支，指向当前最新的提交
+# 注意，这时依然停留在当前分支
+$ git branch feature
+
+# 切换到这几次提交之前的状态
+$ git reset --hard [当前分支此前的最后一次提交]
+
+# 切换到 feature 分支
+$ git checkout feature
+```
+
