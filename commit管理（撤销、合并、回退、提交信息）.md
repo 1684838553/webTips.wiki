@@ -1,4 +1,4 @@
-### 撤销commit
+### 回退
 
 1. 版本回退
 
@@ -21,7 +21,7 @@ git reset HEAD
 git checkout --
 ```
 
-### commit的信息
+### 修改信息
 
 1. 修改commit信息
 
