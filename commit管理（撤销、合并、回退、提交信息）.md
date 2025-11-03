@@ -21,7 +21,11 @@ git push -f
 git reset --(soft | mixed | hard ) < HEAD ~(num) > 
 ```
 
-<img width="492" height="242" alt="image" src="https://github.com/user-attachments/assets/5afe1a05-1067-4be7-a7b0-0b33887f4700" />
+| 指令  | 作用范围                             |
+|-------|-------------------------------------|
+|--hard |全部回退，包括HEAD，index，working tree|
+|--mixed|回退部分，包括HEAD，index              |
+|--soft |只回退HEAD                            |
 
 2.暂存区文件撤销 (不覆盖工作区)
 
